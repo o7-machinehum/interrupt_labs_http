@@ -1,4 +1,24 @@
 (function () {
+    document.querySelectorAll(".product-demo__command").forEach(function (example) {
+        var code = example.querySelector("code");
+        var button = example.querySelector("button");
+        var reset;
+
+        button.hidden = false;
+        button.addEventListener("click", async function () {
+            try {
+                await navigator.clipboard.writeText(code.textContent);
+                button.textContent = "Copied";
+            } catch {
+                // Support plain HTTP previews without the Clipboard API.
+                window.getSelection().selectAllChildren(code);
+                button.textContent = document.execCommand && document.execCommand("copy") ? "Copied" : "Selected";
+            }
+            clearTimeout(reset);
+            reset = setTimeout(function () { button.textContent = "Copy"; }, 2000);
+        });
+    });
+
     var carousels = document.querySelectorAll("[data-pd-carousel]");
 
     carousels.forEach(function (carousel) {

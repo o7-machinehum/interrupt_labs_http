@@ -5,6 +5,13 @@
         <div class="pd-section-head">
             <h2 id="{{ .id }}-title">{{ .title }}</h2>
             {{ $.RenderString (dict "display" "block") .text }}
+            {{ with .command }}
+            <div class="product-demo__command">
+                <span aria-hidden="true">$</span>
+                <code>{{ . }}</code>
+                <button type="button" aria-live="polite" hidden>Copy</button>
+            </div>
+            {{ end }}
         </div>
         <picture class="product-demo__media">
             <source media="(prefers-reduced-motion: reduce)" srcset="{{ .poster | relURL }}">
