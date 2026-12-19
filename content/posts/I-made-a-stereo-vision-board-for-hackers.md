@@ -16,7 +16,7 @@ I en**vision** integrating this board into robotics projects, like an Arduino ne
 
 The video below shows image capture and depth processing on the hardware:
 
-{{< youtube id="l1qJyqeMBa0" class="video-container video-container--portrait" >}}
+{{< youtube id="ewICBPYhsq4" class="video-container video-container--portrait" >}}
 
 This blog post outlines the hardware, firmware, and software details!
 
