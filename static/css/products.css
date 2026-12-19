@@ -106,22 +106,6 @@
     object-fit: cover;
     object-position: var(--product-hero-position, center);
 }
-/* Keep wide hardware in frame on portrait screens. */
-@media (orientation: portrait) {
-    .product-wide .product-panel__inner { background: var(--product-backdrop); }
-    .product-header.product-wide {
-        background: linear-gradient(#08090b, var(--product-backdrop) 35% 42%, #08090b 76%);
-    }
-    .product-wide .product-hero__image,
-    .product-wide .product-image {
-        height: 80vw;
-        top: 38%;
-        transform: translateY(-50%);
-        object-position: var(--product-hero-position-mobile, center);
-        mask-image: linear-gradient(transparent, black 27% 75%, transparent);
-    }
-    .product-wide .product-hero__image { top: min(38%, 100% - 320px - 20vw); }
-}
 .product-hero__copy {
     margin-top: auto;
     padding-top: 120px;
@@ -246,6 +230,89 @@
     .product-panel__inner::after {
         background: linear-gradient(0deg, rgba(0, 0, 0, .94), rgba(0, 0, 0, .65) 35%, transparent 80%);
     }
+}
+/* Give wide hardware its own space above the copy on smaller or narrow screens. */
+@media (max-width: 1024px), (max-aspect-ratio: 5/4) {
+    .product-wide .product-panel__inner,
+    .product-header.product-wide {
+        display: grid;
+        grid-template: "photo" minmax(144px, 1fr) "copy" auto / 100%;
+        align-items: center;
+        background: var(--product-backdrop);
+    }
+    .product-wide .product-panel__inner { padding: 0 0 48px; }
+    .product-wide .product-panel__copy { margin-inline: max(24px, 6vw); }
+    .product-wide :is(.product-hero__copy, .product-panel__copy) { grid-area: copy; padding-top: 0; }
+    .product-wide .pd-nav { grid-area: 1 / 1; align-self: start; }
+    .product-wide .pd-nav__brand img { width: clamp(60px, 10svh, 112px); height: auto; }
+    .product-header.product-wide::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(155deg, rgba(8, 9, 11, .92), transparent 24%);
+    }
+    .product-header.product-wide::after,
+    .product-wide .product-panel__inner::after {
+        grid-area: copy;
+        inset: -25svh 0 -96px;
+        background: linear-gradient(transparent, rgba(8, 9, 11, .8) 45%, #08090b 90%);
+    }
+    /* Only the empty margins of the photo extend beyond its grid area. */
+    .product-wide :is(.product-hero__image, .product-image) {
+        grid-area: photo;
+        inset: -20%;
+        margin: auto;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 135%;
+        object-fit: contain;
+        transform: translate(-1.5%, -4%);
+        mask-image: linear-gradient(90deg, transparent, black 8% 95%, transparent),
+                    linear-gradient(transparent, black 29% 76%, transparent);
+        mask-composite: intersect;
+    }
+    .product-wide .product-hero__image { top: -9%; }
+}
+/* A diagonal lets both lenses fill a tall phone screen without clipping the board. */
+@media (max-aspect-ratio: 2/3) and (min-height: 600px) {
+    .product-wide :is(.product-hero__image, .product-image) {
+        max-width: 128%;
+        max-height: 90%;
+        transform: translate(-3%, -2%) rotate(-47deg);
+    }
+    .product-wide .product-hero__image { top: -20%; }
+}
+@media (max-width: 1024px) and (max-height: 600px) {
+    .product-header.product-wide { padding: 12px 0 84px; }
+    .product-wide .product-panel__copy h2,
+    .product-wide .product-hero__copy h1 { font-size: 36px; margin-bottom: 12px; }
+    .product-wide :is(.product-hero__copy, .product-panel__copy) p { font-size: 16px; margin-bottom: 16px; }
+    .product-wide .product-actions { gap: 12px; }
+}
+@media (min-aspect-ratio: 5/4) and (max-width: 1024px) {
+    .product-wide .product-panel__inner,
+    .product-header.product-wide {
+        grid-template: "nav photo" auto "copy photo" 1fr / max(300px, 44%) 1fr;
+        padding: 16px 0;
+    }
+    .product-wide :is(.product-hero__image, .product-image) {
+        inset: -10%;
+        max-width: 108%;
+        max-height: 90%;
+        transform: translate(-2%, -4%) rotate(-29deg);
+    }
+    .product-wide .product-hero__image { bottom: 6%; }
+    .product-header.product-wide::after,
+    .product-wide .product-panel__inner::after {
+        grid-area: auto;
+        inset: 0;
+        background: linear-gradient(90deg, #08090b, rgba(8, 9, 11, .85) 34%, transparent 72%);
+    }
+    .product-wide .product-panel__copy { margin: 0 0 0 24px; }
+    .product-wide .product-hero__copy { margin: auto 16px; width: auto; }
+    .product-wide .pd-nav { margin: 0 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
     [data-product-reveal] { transition: none; }

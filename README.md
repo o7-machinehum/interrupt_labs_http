@@ -27,9 +27,9 @@ image crop (for example, `"center 25%"`). `hero_mobile_position` overrides the c
 on screens up to 700px wide, on both the product page and its homepage panel.
 Use a horizontal value above 50% to show more of the photo's right side, or below
 50% for the left side (for example, `"70% center"`). Desktop crops stay unchanged.
-For a wide product like 4reel, set `hero_backdrop` to the background colour of the
-photo. In portrait orientation the photo fits across the screen and fades into
-that colour, keeping both ends of the board in view.
+For wide hardware like 4reel, set `hero_backdrop` to the background colour of the
+photo. On mobile the camera has its own space above or beside the text. Tall phones
+show the board diagonally so both lenses stay in view.
 
 The featured video appears immediately
 below the photo, without a duplicate heading above the player, followed by the
