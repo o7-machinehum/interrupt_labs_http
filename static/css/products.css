@@ -299,8 +299,9 @@
     }
     .product-header.product-wide::after,
     .product-wide .product-panel__inner::after {
-        grid-area: copy;
-        inset: -25svh 0 -96px;
+        /* Anchor the fade to the copy and extend it through the bottom padding. */
+        grid-row: copy-start / auto;
+        top: -25svh;
         background: linear-gradient(transparent, rgba(8, 9, 11, .8) 45%, #08090b 90%);
     }
     /* Only the empty margins of the photo extend beyond its grid area. */
