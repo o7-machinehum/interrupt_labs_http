@@ -1,0 +1,15 @@
+{{ range $index, $demo := .Params.demos }}
+{{ $size := images.Config (path.Join "static" .image) }}
+<section id="{{ .id }}" class="pd-section product-demo {{ if modBool $index 2 }}pd-section--light{{ else }}pd-section--dark{{ end }}" aria-labelledby="{{ .id }}-title">
+    <div class="pd-wrap product-demo__inner">
+        <div class="pd-section-head">
+            <h2 id="{{ .id }}-title">{{ .title }}</h2>
+            {{ $.RenderString (dict "display" "block") .text }}
+        </div>
+        <picture class="product-demo__media">
+            <source media="(prefers-reduced-motion: reduce)" srcset="{{ .poster | relURL }}">
+            <img src="{{ .image | relURL }}" alt="{{ .alt }}" width="{{ $size.Width }}" height="{{ $size.Height }}" loading="lazy">
+        </picture>
+    </div>
+</section>
+{{ end }}

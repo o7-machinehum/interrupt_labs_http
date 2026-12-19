@@ -7,12 +7,26 @@
     {{ partial "product-featured-video.html" . }}
     {{ if not .Params.hide_intro }}{{ partial "product-intro.html" . }}{{ end }}
     {{ partial "product-story.html" . }}
+    {{ partial "product-demos.html" . }}
     {{ partial "product-steps.html" . }}
     {{ partial "product-specs.html" . }}
     {{ partial "product-feature.html" . }}
+    {{ with .Params.resource_video }}
+    <div id="resources" class="pd-section pd-section--light">
+        <div class="pd-wrap product-resource-pair">
+            <div>
+                {{ partial "product-media.html" $ }}
+                {{ partial "product-blog.html" $ }}
+            </div>
+            {{ partial "product-video-embed.html" . }}
+        </div>
+    </div>
+    {{ partial "product-videos.html" $ }}
+    {{ else }}
     {{ partial "product-media.html" . }}
     {{ partial "product-videos.html" . }}
     {{ partial "product-blog.html" . }}
+    {{ end }}
     {{ partial "product-faq.html" . }}
 </main>
 {{ partial "product-footer.html" . }}

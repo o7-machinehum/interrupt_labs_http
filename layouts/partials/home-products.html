@@ -51,5 +51,21 @@
             <img class="product-image" src="{{ "/img/products/blackpants.jpg" | relURL }}" alt="Blackpants with keyboard and display" loading="lazy">
         </div>
     </section>
+    {{ with site.GetPage "/4reel" }}
+    <section id="robotics" class="product-panel{{ if .Params.hero_backdrop }} product-wide{{ end }}" aria-labelledby="robotics-title"
+             style="--product-hero-position-mobile: {{ .Params.hero_mobile_position | default "center" }};{{ with .Params.hero_backdrop }} --product-backdrop: {{ . }};{{ end }}">
+        <div class="product-panel__inner" data-product-reveal>
+            <div class="product-panel__copy">
+                <h2 id="robotics-title">{{ .Title }}</h2>
+                <p>{{ .Params.tagline }}</p>
+                <div class="product-actions">
+                    <a class="product-button" href="{{ .Params.shop }}">View in shop</a>
+                    <a class="product-link" href="{{ .RelPermalink }}">Learn more <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </div>
+            <img class="product-image" src="{{ .Params.cover | relURL }}" alt="{{ .Params.image_alt }}" loading="lazy">
+        </div>
+    </section>
+    {{ end }}
 </div>
 <script src="{{ "js/product-reveal.js" | relURL }}" defer></script>

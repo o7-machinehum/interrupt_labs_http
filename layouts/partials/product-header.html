@@ -1,4 +1,6 @@
-<header class="product-header" style="--product-hero-position: {{ .Params.hero_position | default "center" }}; --product-hero-position-mobile: {{ .Params.hero_mobile_position | default .Params.hero_position | default "center" }};">
+{{ $position := .Params.hero_position | default "center" }}
+<header class="product-header{{ if .Params.hero_backdrop }} product-wide{{ end }}"
+        style="--product-hero-position: {{ $position }}; --product-hero-position-mobile: {{ .Params.hero_mobile_position | default $position }};{{ with .Params.hero_backdrop }} --product-backdrop: {{ . }};{{ end }}">
     <img class="product-hero__image" src="{{ .Params.cover | relURL }}" alt="{{ .Params.image_alt }}" fetchpriority="high">
     <nav class="pd-nav" aria-label="{{ .Title }} navigation">
         <a href="{{ "/" | relURL }}" class="pd-nav__brand" aria-label="Rootkit Labs home">
@@ -10,6 +12,7 @@
         <p>{{ .Params.tagline | default .Description }}</p>
         <div class="product-actions">
             {{ with .Params.shop }}<a class="pd-button" href="{{ . }}">View in shop</a>{{ end }}
+            {{ with .Params.demos }}<a class="product-link" href="#{{ (index . 0).id }}">See demos <span aria-hidden="true">&darr;</span></a>{{ end }}
         </div>
     </div>
 </header>

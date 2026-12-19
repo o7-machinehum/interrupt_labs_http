@@ -1681,7 +1681,7 @@ input[type="submit"]:hover {
     --pd-muted: #7b858d;
     --pd-line: rgba(255, 255, 255, .14);
     --pd-cyan: #25d4c7;
-    --pd-pink: #d43e78;
+    --pd-pink: #d13c77;
     background: var(--pd-bg);
     color: var(--pd-text);
     font-family: var(--font-sans);
